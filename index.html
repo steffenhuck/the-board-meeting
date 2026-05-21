@@ -1,49 +1,388 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
-<meta name=Generator content="Microsoft Word 15 (filtered)">
-<style>
-<!--
- /* Font Definitions */
- @font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;}
-@font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
- /* Style Definitions */
- p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin-top:0cm;
-	margin-right:0cm;
-	margin-bottom:8.0pt;
-	margin-left:0cm;
-	line-height:107%;
-	font-size:11.0pt;
-	font-family:"Calibri",sans-serif;}
-.MsoChpDefault
-	{font-family:"Calibri",sans-serif;}
-.MsoPapDefault
-	{margin-bottom:8.0pt;
-	line-height:107%;}
-@page WordSection1
-	{size:595.3pt 841.9pt;
-	margin:70.85pt 70.85pt 2.0cm 70.85pt;}
-div.WordSection1
-	{page:WordSection1;}
--->
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Board Meeting</title>
+  <script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    body {
+      background: #2a1f0e;
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+      font-family: 'Special Elite', 'Courier New', monospace;
+    }
+
+    .page {
+      max-width: 620px;
+      margin: 0 auto;
+      background-color: #e8d9a8;
+      color: #1a0f00;
+      padding: 60px 52px 80px;
+      position: relative;
+      line-height: 1.7;
+      border-radius: 2px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    }
+
+    /* Very subtle edge darkening */
+    .page::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 2px;
+      background:
+        radial-gradient(ellipse 120% 40% at 50% 0%, rgba(10,2,0,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse 120% 40% at 50% 100%, rgba(10,2,0,0.15) 0%, transparent 55%),
+        radial-gradient(ellipse 35% 120% at 0% 50%, rgba(10,2,0,0.14) 0%, transparent 55%),
+        radial-gradient(ellipse 35% 120% at 100% 50%, rgba(10,2,0,0.14) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 0% 0%, rgba(12,3,0,0.22) 0%, transparent 45%),
+        radial-gradient(ellipse 50% 50% at 100% 0%, rgba(12,3,0,0.22) 0%, transparent 45%),
+        radial-gradient(ellipse 50% 50% at 0% 100%, rgba(12,3,0,0.22) 0%, transparent 45%),
+        radial-gradient(ellipse 50% 50% at 100% 100%, rgba(12,3,0,0.22) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    /* Subtle stain spots */
+    .page::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 2px;
+      background:
+        radial-gradient(ellipse at 18% 40%, rgba(100,60,10,0.06) 0%, transparent 18%),
+        radial-gradient(ellipse at 82% 25%, rgba(90,55,8,0.05) 0%, transparent 14%),
+        radial-gradient(ellipse at 55% 80%, rgba(95,58,9,0.05) 0%, transparent 16%);
+      pointer-events: none;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .title {
+      font-size: 1.5rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: #0f0800;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 4px;
+      color: #2a1800;
+    }
+
+    .cast-heading {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 24px;
+      margin-bottom: 6px;
+      color: #1a0f00;
+    }
+
+    .cast {
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      color: #2a1800;
+      line-height: 1.9;
+      margin-bottom: 0;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(20, 10, 0, 0.35);
+      margin: 36px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stage {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: #3a2200;
+      margin: 18px 0;
+      line-height: 1.65;
+      position: relative;
+      z-index: 1;
+    }
+
+    .speaker {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #0f0800;
+      margin-top: 20px;
+      margin-bottom: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .line {
+      font-size: 0.95rem;
+      color: #1a0f00;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .direction-inline {
+      font-style: italic;
+      font-size: 0.8rem;
+      color: #3a2200;
+      display: block;
+      margin: 2px 0 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .beat {
+      font-style: italic;
+      font-size: 0.78rem;
+      color: #3a2200;
+      display: block;
+      margin: 8px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .signature {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .signature a {
+      text-decoration: none;
+      color: #3a2200;
+      transition: color 0.3s ease;
+    }
+
+    .signature a:hover {
+      color: #0f0800;
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 40px 28px 60px; }
+      .title { font-size: 1.2rem; }
+    }
+  </style>
 </head>
+<body>
+  <div class="page">
 
-<body lang=DE>
+    <div class="header">
+      <div class="title">The Board Meeting</div>
+      <div class="subtitle">A Play</div>
+      <div class="cast-heading">Cast</div>
+      <div class="cast">
+        The Director &nbsp;&middot;&nbsp; The Banker &nbsp;&middot;&nbsp; The Jurist<br>
+        The New Student &nbsp;&middot;&nbsp; The Caretaker
+      </div>
+    </div>
 
-<div class=WordSection1>
+    <hr class="divider">
 
-<p class=MsoNormal>xx</p>
+    <p class="stage">(The Director&rsquo;s office at the Institute for the Advancement of Dictatorships. To the right, a large table. On its left side sit the Director and the Jurist. On its right side sit the New Student, facing the Director, and the Banker. The chair at the head of the table is unoccupied.)</p>
 
-</div>
+    <p class="speaker">The Director</p>
+    <p class="line">Thank you all for making time today. It&rsquo;s quite an anniversary &mdash; our twenty-fifth annual board meeting.</p>
 
+    <span class="beat">(A beat.)</span>
+
+    <p class="speaker">The Director</p>
+    <p class="line">Please welcome our new student representative.</p>
+
+    <p class="speaker">The New Student</p>
+    <p class="line">Hello.</p>
+
+    <p class="speaker">The Director</p>
+    <p class="line">He has just joined the institute but was elected with an overwhelming majority.</p>
+
+    <p class="speaker">The Banker</p>
+    <p class="line">Congratulations.</p>
+
+    <p class="speaker">The Director</p>
+    <p class="line">Let me explain the rules. I am just administering this meeting without any voting rights. The three of you have one vote each. The fourth vote is for the chairperson. In case of any ties, the chairperson decides.</p>
+
+    <span class="beat">(A beat.)</span>
+
+    <p class="speaker">The Director</p>
+    <p class="line">There is one more important thing.</p>
+
+    <p class="stage">(The Director looks into the New Student&rsquo;s eyes.)</p>
+
+    <p class="speaker">The Director</p>
+    <p class="line">These board meetings are guarded by utmost confidentiality. Under no circumstances must you ever divulge anything about this meeting.</p>
+
+    <span class="beat">(A beat.)</span>
+
+    <p class="speaker">The Director</p>
+    <p class="line">This includes details about who is part of our board.</p>
+
+    <p class="speaker">The New Student</p>
+    <p class="line">Understood.</p>
+
+    <p class="speaker">The Director</p>
+    <p class="line">Violations are punishable by &mdash;</p>
+
+    <p class="speaker">The Jurist</p>
+    <p class="line">Death.</p>
+
+    <p class="speaker">The New Student</p>
+    <p class="line">Understood.</p>
+
+    <p class="stage">(A door opens. The Caretaker enters.)</p>
+
+    <p class="stage">(The Caretaker walks to the table and takes the seat at its head.)</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">So good seeing you all again.</p>
+
+    <span class="beat">(A beat.)</span>
+
+    <p class="speaker">The Caretaker</p>
+    <span class="direction-inline">(looking at the New Student)</span>
+    <p class="line">And so good to see you here.</p>
+
+    <p class="speaker">The New Student</p>
+    <p class="line">Thank you, ma&rsquo;am.</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">Shall we move to the Director&rsquo;s report.</p>
+
+    <p class="speaker">The Director</p>
+    <p class="line">The last year has been marred by an attack on our institute, as you all know. The culprits were apprehended and taken care of. As always, our gratitude is to the Swiss authorities.</p>
+
+    <p class="speaker">The Jurist</p>
+    <p class="line">It&rsquo;s a good host country agreement we have in place.</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">That you drafted so splendidly.</p>
+
+    <p class="speaker">The Director</p>
+    <p class="line">Second, our student body is in very good shape. Although there have been some issues with one of them who we had to reprimand. But that appears to be under control now. He&rsquo;s actually very talented.</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">I think he&rsquo;s the best we have seen in years.</p>
+
+    <p class="speaker">The Director</p>
+    <p class="line">Third, we went on a number of field trips. To Rome, to Cairo, to Chongqing, to Pyongyang. As always, we had excellent hosts.</p>
+
+    <p class="speaker">The New Student</p>
+    <p class="line">And to Gaza City.</p>
+
+    <p class="speaker">The Director</p>
+    <p class="line">Yes. And to Gaza City, where we had the best host of them all.</p>
+
+    <p class="speaker">The Banker</p>
+    <p class="line">Our good friend.</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">They mistake restraint for weakness.</p>
+
+    <p class="speaker">The Banker</p>
+    <p class="line">They are our best allies.</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">Financially.</p>
+
+    <p class="speaker">The Director</p>
+    <p class="line">Which leads me to my last point. Finances are in good order. But we might want to consider the remuneration packages for staff.</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">You mean for yourself?</p>
+
+    <p class="speaker">The Director</p>
+    <p class="line">For the cleaners, the cooks, and for the Instructor.</p>
+
+    <p class="speaker">The Banker</p>
+    <p class="line">Finances are indeed excellent. I checked all the books and the account keeping is perfect. And yes, I guess we would be able to afford a raise for the cleaners, the cooks, and the Instructor.</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">What would you propose?</p>
+
+    <p class="speaker">The Banker</p>
+    <p class="line">Six point five percent.</p>
+
+    <p class="speaker">The Director</p>
+    <p class="line">And for me?</p>
+
+    <p class="speaker">The Banker</p>
+    <p class="line">One point one.</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">Shall we have a full vote on this. Who is in favour?</p>
+
+    <p class="stage">(The Director, the Caretaker, the Banker, the Jurist, and the New Student raise their hands.)</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">Unanimously agreed.</p>
+
+    <span class="beat">(A beat.)</span>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">Shall we move to miscellaneous?</p>
+
+    <p class="stage">(The Jurist raises his hand.)</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">Yes.</p>
+
+    <p class="speaker">The Jurist</p>
+    <p class="line">I think we need to strengthen our ties to South America. It is a continent that has been on the verge for over half a century. We need to get a tighter grip on it. My friends stand ready.</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">Your friends from the thirties?</p>
+
+    <p class="speaker">The Jurist</p>
+    <p class="line">Very good friends. Made a century ago.</p>
+
+    <p class="speaker">The New Student</p>
+    <p class="line">Nazis?</p>
+
+    <p class="speaker">The Jurist</p>
+    <p class="line">The men I knew in those years were not united by party membership. They were united by an understanding that liberal orders dissolve when nobody is willing to decide.</p>
+
+    <p class="speaker">The New Student</p>
+    <span class="direction-inline">(quietly)</span>
+    <p class="line">Nazis then &hellip;</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">Thank you. And yes, let&rsquo;s organize a field trip next year to South America.</p>
+
+    <span class="beat">(A beat.)</span>
+
+    <p class="speaker">The Caretaker</p>
+    <span class="direction-inline">(looking at the Banker)</span>
+    <p class="line">And you can see whether there are also untapped sources of finance there for us.</p>
+
+    <p class="speaker">The Banker</p>
+    <p class="line">I shall. I have some ideas already.</p>
+
+    <p class="speaker">The Caretaker</p>
+    <p class="line">Amazing.</p>
+
+    <div class="signature">
+      <a href="https://steffenhuck.github.io/">steffen huck</a>
+    </div>
+
+  </div>
 </body>
-
 </html>
